@@ -33,10 +33,10 @@ import org.diffkit.diff.engine.DKDiffEngine;
 /**
  * @author jpanico
  */
-public class DKTool {
+public class DKApplication {
    private static final String PLAN_FILE_NAME_REGEX = ".*\\.plan\\.xml";
    private static final Pattern PLAN_FILE_PATTERN = Pattern.compile(PLAN_FILE_NAME_REGEX);
-   private static final Logger LOG = LoggerFactory.getLogger(DKTool.class);
+   private static final Logger LOG = LoggerFactory.getLogger(DKApplication.class);
 
    public static void main(String[] args_) {
       LOG.debug("args_->{}", Arrays.toString(args_));
@@ -45,7 +45,7 @@ public class DKTool {
 
       AbstractXmlApplicationContext context = getContext(planFilePath);
       LOG.info("context->{}", context);
-      context.setClassLoader(DKTool.class.getClassLoader());
+      context.setClassLoader(DKApplication.class.getClassLoader());
       context.refresh();
       DKPlan plan = (DKPlan) context.getBean("plan");
       LOG.info("plan->{}", plan);
