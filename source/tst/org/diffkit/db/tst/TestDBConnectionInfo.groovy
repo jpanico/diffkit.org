@@ -15,7 +15,6 @@
  */
 package org.diffkit.db.tst
 
-import org.apache.commons.lang.NotImplementedException;
 
 import org.diffkit.db.DKDBConnectionInfo;
 
@@ -26,19 +25,14 @@ import groovy.util.GroovyTestCase;
  * @author jpanico
  */
 public class TestDBConnectionInfobleComparator extends GroovyTestCase {
-	
-	public void testH2(){
-		
-		DKDBConnectionInfo connectionInfo = ['test', DKDBConnectionInfo.Kind.H2,"mem:test", null, null, 'test', 'test']
-		println "connectionInfo->$connectionInfo"
-		
-		assert connectionInfo.JDBCUrl
-		assert connectionInfo.JDBCUrl == 'jdbc:h2:mem:test'
-		assert connectionInfo.driverName == 'org.h2.Driver'
-		
-		shouldFail(NotImplementedException) { 
-			connectionInfo = new DKDBConnectionInfo('test', DKDBConnectionInfo.Kind.H2,"test", null, null, 'test', 'test')
-		}
-	}
-	
+   
+   public void testH2(){
+      
+      DKDBConnectionInfo connectionInfo = ['test', DKDBConnectionInfo.Kind.H2,"mem:test", null, null, 'test', 'test']
+      println "connectionInfo->$connectionInfo"
+      
+      assert connectionInfo.JDBCUrl
+      assert connectionInfo.JDBCUrl == 'jdbc:h2:mem:test'
+      assert connectionInfo.driverName == 'org.h2.Driver'
+   }
 }
