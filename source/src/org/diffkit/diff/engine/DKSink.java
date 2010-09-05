@@ -39,4 +39,7 @@ public interface DKSink extends DKSourceSink {
    public long getRowDiffCount();
 
    public long getColumnDiffCount();
+
+   public String generateSummary(DKContext context_);
+
 }
