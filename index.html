@@ -1,0 +1,238 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+    "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="AsciiDoc 8.6.3" />
+<meta name="description" content="Diff'ng for tables" />
+<meta name="keywords" content="diff table difference comparison SQL csv" />
+<link rel="stylesheet" href="resources/diffkit.css" type="text/css" />
+<link rel="icon" href="resources/favicon.png" type="image/png"/>
+<script type="text/javascript">
+/*<![CDATA[*/
+window.onload = function(){asciidoc.footnotes();}
+/*]]>*/
+</script>
+<script type="text/javascript" src="resources/asciidoc-xhtml11.js"></script>
+
+<!-- Google analytics page tracker -->
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-19622725-3']);
+  _gaq.push(['_setDomainName', '.diffkit.org']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+
+<!-- Google analytics outbound tracker -->
+<script type="text/javascript">
+function recordOutboundLink(link, category, action) {
+  try {
+    var myTracker=_gat._getTrackerByName();
+    _gaq.push(['myTracker._trackEvent', ' + category + ', ' + action + ']);
+    setTimeout('document.location = "' + link.href + '"', 100)
+  }catch(err){}
+}
+</script>
+
+</head>
+<body class="web">
+<div id="layout-banner">
+        <table >
+                <tr valign="top">
+                        <td >
+                                <img src="img/logo.png" alt="logo.png" />
+                        </td>
+                        <td >
+                                <div id="layout-title">DiffKit</div>
+                                <div id="layout-description">Diff for tables</div>
+                        </td>
+                </tr>
+        </table>
+</div>
+<table id="layout-table" >
+<tr valign="top">
+<td id="layout-menu">
+  <div>&#187;<a href="index.html">Home</a></div>
+  <div>&#187;<a href="README.html">README</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/downloads/list">Download</a></div>
+  <div>&#187;<a href="quickstart.html">Quick Start</a></div>
+  <div>&#187;<a href="userguide.html">User Guide</a></div>
+  <div>&#187;<a href="faq.html">FAQ</a></div>
+  <div>&#187;<a href="compatibility.html">Compatibility</a></div>
+  <div>&#187;<a href="support.html">Support</a></div>
+  <div>&#187;<a href="http://blog.diffkit.org/">Blog</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/">Project</a></div>
+  <div>&#187;<a href="changelog.html">Changelog</a></div>
+</td>
+<td>
+<div id="layout-content">
+
+<div id="header">
+</div>
+
+<div id="content">
+<div class="sect1">
+<h2 id="_what">What</h2>
+<div class="sectionbody">
+<div class="paragraph"><p>DiffKit is an application, and a framework, for comparing two tables of data,
+field-by-field. The tables can come from any of a number of sources, such as an
+RDBMS, Excel spreadsheet, or CSV file, and DiffKit is able to mix different
+kinds of sources in the same diff operation. DiffKit is like the Unix <em>diff</em>
+utility, but for tables instead of lines of text.
+.DiffKit</p></div>
+<div class="imageblock">
+<div class="content">
+<img src="img/diffkit.png" alt="diffkit.png" width="500" />
+</div>
+</div>
+<div class="paragraph"><p>DiffKit is able to report the <em>diffs</em> at both the row and field level, and
+allows the user to configure the comparison (what to compare, how to compare it,
+what to ignore). DiffKit is highly customizable with respect to the sources of
+tabular data, the details of the comparison, and the characteristics of the
+output (diff report).</p></div>
+<div class="tableblock" id="att-box">
+<table rules="cols"
+width="100%"
+frame="border"
+cellspacing="0" cellpadding="4">
+<col width="50%" />
+<col width="50%" />
+<thead>
+<tr>
+<th align="center" valign="top"><strong>DOWNLOAD</strong></th>
+<th align="center" valign="top"><strong>SUPPORT</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center" valign="top"><p class="table"><a href="http://diffkit.googlecode.com/files/diffkit-0.9.0.zip">release 0.9.0 (01/21/2011)</a></p></td>
+<td align="center" valign="top"><p class="table"><a href="http://groups.google.com/group/diffkit-user">Google Group</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_why">Why</h2>
+<div class="sectionbody">
+<div class="paragraph"><p>DiffKit is Free Open Source Software (FOSS), licensed under the Apache License,
+Version 2.0. DiffKit was designed specifically with <em>Enterprise Diff&#8217;ng</em> in
+mind. It supports very high data volume operations (tens of millions of rows).
+It is a command line utility, driven by text configuration files, and as such is
+very well suited to scripting, automated operation, and embedding into Unix
+workflows.</p></div>
+<div class="paragraph"><p>The principal use of DiffKit is for regression testing of processes that create or
+manipulate persistent table data:</p></div>
+<div class="quoteblock">
+<div class="content">
+<div class="paragraph"><p>Relational database management systems (RDBMSs) often persist mission-critical
+data which is updated by many applications and potentially thousands if not
+millions of end users. Furthermore, they implement important functionality in
+the form of database methods (stored procedures, stored functions, and/or
+triggers) and database objects (e.g. Java or C# instances). The best way to
+ensure the continuing quality of these assets, at least from a technical point
+of view, you should have a full regression test suite which you can run on a
+regular basis.</p></div>
+</div>
+<div class="attribution">
+<em><a href="http://www.agiledata.org/essays/databaseTesting.html">Database Testing: How to Regression Test a Relational Database</a></em>
+</div></div>
+<div class="paragraph"><p>DiffKit is also well suited for comparing SQL table <strong>structures</strong>, not just SQL
+table data. It is not uncommon in an enterprise development shop to have many
+different copies of, what is presumably, the same database. In this cases, it is
+critically important to either keep the DDL in synch across all of these copies,
+or to at least understand how they differ. DiffKit is able to give you perfect
+visibility into the differences between the definition of database objects.</p></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_features">Features</h2>
+<div class="sectionbody">
+<div class="ulist"><ul>
+<li>
+<p>
+High performance, for large datasets (+10MM rows).
+</p>
+</li>
+<li>
+<p>
+Very low memory overhead, even on very large datasets.
+</p>
+</li>
+<li>
+<p>
+High quality-- comprehensive embedded regression test suite for the
+application/framework.
+</p>
+</li>
+<li>
+<p>
+Java run everywhere (tm)&#8201;&#8212;&#8201;Linux, Solaris, OS X, Windows, etc.
+</p>
+</li>
+<li>
+<p>
+Cross database-- Oracle, MySQL, DB2, and any JDBC datasource.
+</p>
+</li>
+<li>
+<p>
+Command-line driven; no GUI needed; can run in headless environments.
+</p>
+</li>
+<li>
+<p>
+XML configuration file driven.
+</p>
+</li>
+<li>
+<p>
+Free Open Source Software.
+</p>
+</li>
+<li>
+<p>
+Apache License, Version 2.0.
+</p>
+</li>
+<li>
+<p>
+Clean Object Oriented Design make extension easy.
+</p>
+</li>
+<li>
+<p>
+Easily embeddable as a Java library (jar).
+</p>
+</li>
+</ul></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_credits">Credits</h2>
+<div class="sectionbody">
+<div class="paragraph"><p>DiffKit was created by <strong>Joe Panico</strong>.</p></div>
+</div>
+</div>
+</div>
+<div id="footnotes"><hr /></div>
+<div id="footer">
+<div id="footer-text">
+Last updated 2011-01-21 07:26:30 EST
+</div>
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

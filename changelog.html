@@ -1,0 +1,371 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+    "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="AsciiDoc 8.6.3" />
+<link rel="stylesheet" href="resources/diffkit.css" type="text/css" />
+<link rel="icon" href="resources/favicon.png" type="image/png"/>
+<script type="text/javascript">
+/*<![CDATA[*/
+window.onload = function(){asciidoc.footnotes(); asciidoc.toc(2);}
+/*]]>*/
+</script>
+<script type="text/javascript" src="resources/asciidoc-xhtml11.js"></script>
+<title>DiffKit Changelog</title>
+
+<!-- Google analytics page tracker -->
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-19622725-3']);
+  _gaq.push(['_setDomainName', '.diffkit.org']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+
+<!-- Google analytics outbound tracker -->
+<script type="text/javascript">
+function recordOutboundLink(link, category, action) {
+  try {
+    var myTracker=_gat._getTrackerByName();
+    _gaq.push(['myTracker._trackEvent', ' + category + ', ' + action + ']);
+    setTimeout('document.location = "' + link.href + '"', 100)
+  }catch(err){}
+}
+</script>
+
+</head>
+<body class="web">
+<div id="layout-banner">
+        <table >
+                <tr valign="top">
+                        <td >
+                                <img src="img/logo.png" alt="logo.png" />
+                        </td>
+                        <td >
+                                <div id="layout-title">DiffKit</div>
+                                <div id="layout-description">Diff for tables</div>
+                        </td>
+                </tr>
+        </table>
+</div>
+<table id="layout-table" >
+<tr valign="top">
+<td id="layout-menu">
+  <div>&#187;<a href="index.html">Home</a></div>
+  <div>&#187;<a href="README.html">README</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/downloads/list">Download</a></div>
+  <div>&#187;<a href="quickstart.html">Quick Start</a></div>
+  <div>&#187;<a href="userguide.html">User Guide</a></div>
+  <div>&#187;<a href="faq.html">FAQ</a></div>
+  <div>&#187;<a href="compatibility.html">Compatibility</a></div>
+  <div>&#187;<a href="support.html">Support</a></div>
+  <div>&#187;<a href="http://blog.diffkit.org/">Blog</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/">Project</a></div>
+  <div>&#187;<a href="changelog.html">Changelog</a></div>
+</td>
+<td>
+<div id="layout-content">
+
+<div id="header">
+<h1>DiffKit Changelog</h1>
+<span id="author">Joe Panico</span><br />
+<span id="revision">version 0.9.0,</span>
+01/21/2011 (SVN 365)
+<div id="toc">
+  <div id="toctitle">Table of Contents</div>
+  <noscript><p><b>JavaScript must be enabled in your browser to display the table of contents.</b></p></noscript>
+</div>
+</div>
+
+<div id="content">
+<div class="sect1">
+<h2 id="_release_0_9_0_1_20_2011">release 0.9.0 (1/20/2011)</h2>
+<div class="sectionbody">
+<div class="ulist"><ul>
+<li>
+<p>
+implements Issue 1: Support diffing MS xcel spreadsheets
+</p>
+</li>
+</ul></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_release_0_8_10_1_15_2011">release 0.8.10 (1/15/2011)</h2>
+<div class="sectionbody">
+<div class="ulist"><ul>
+<li>
+<p>
+fixes Issue 66: allow users to "dropin" own jars
+</p>
+</li>
+<li>
+<p>
+fixes Issue 68: unrecognized dbType_&#8594;_HYPERSQL_VARCHAR_IGNORECASE
+</p>
+</li>
+</ul></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_release_0_8_9_1_8_2011">release 0.8.9 (1/8/2011)</h2>
+<div class="sectionbody">
+<div class="ulist"><ul>
+<li>
+<p>
+fixes Issue 64: connections not working to HyperSQL DBs in Server mode
+</p>
+</li>
+</ul></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_release_0_8_8_1_5_2011">release 0.8.8 (1/5/2011)</h2>
+<div class="sectionbody">
+<div class="ulist"><ul>
+<li>
+<p>
+fixes Issue 61: SqlPatchSink not generating proper DML statements when String value contains single quote
+</p>
+</li>
+<li>
+<p>
+fixes Issue 62: MagicPlan does not work for tables that have all columns being part of primary key
+</p>
+</li>
+</ul></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_release_0_8_7_12_24_2010">release 0.8.7 (12/24/2010)</h2>
+<div class="sectionbody">
+<div class="ulist"><ul>
+<li>
+<p>
+fixes Issue 59: add fully functional SqlPatchSink
+</p>
+</li>
+<li>
+<p>
+fixes Issue 58: NullPointerException in DBSink when used with Oracle
+</p>
+</li>
+</ul></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_release_0_8_6_12_16_2010">release 0.8.6 (12/16/2010)</h2>
+<div class="sectionbody">
+<div class="ulist"><ul>
+<li>
+<p>
+fixes Issue 55: unrecognized dbType_&#8594;NCHAR on SQL Server 2005
+</p>
+</li>
+<li>
+<p>
+fixes Issue 56: unrecognized dbType_- &gt;_SQLSERVER_INT_IDENTITY
+</p>
+</li>
+<li>
+<p>
+fixes Issue 57: fix confusing logging message for DKTableModel
+</p>
+</li>
+</ul></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_release_0_8_5_12_2_2010">release 0.8.5 (12/2/2010)</h2>
+<div class="sectionbody">
+<div class="ulist"><ul>
+<li>
+<p>
+fixes Issue 52: DiffKit 0.8.4- does not work with Java 1.5 and flavor=SQLSERVER
+</p>
+</li>
+<li>
+<p>
+fixes Issue 53: mysql unrecognized dbType _MYSQL_INT_UNSIGNED
+</p>
+</li>
+<li>
+<p>
+fixes Issue 54: DiffKit 0.8.4- does not work with SQLServer 2005
+</p>
+</li>
+</ul></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_release_0_8_4_11_29_2010">release 0.8.4 (11/29/2010)</h2>
+<div class="sectionbody">
+<div class="ulist"><ul>
+<li>
+<p>
+fixes Issue 49: add fully tested support for HyperSQL 2
+</p>
+</li>
+<li>
+<p>
+fixes Issue 51: Postgres data type "timestamp with time zone" throws "unrecognized dbType"-excecption
+</p>
+</li>
+</ul></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_release_0_8_3_11_20_2010">release 0.8.3 (11/20/2010)</h2>
+<div class="sectionbody">
+<div class="ulist"><ul>
+<li>
+<p>
+fixes Issue 50: out of memory error with Postgres
+</p>
+</li>
+</ul></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_release_0_8_2_11_18_2010">release 0.8.2 (11/18/2010)</h2>
+<div class="sectionbody">
+<div class="ulist"><ul>
+<li>
+<p>
+adds fully tested support for PostgreSQL
+</p>
+</li>
+</ul></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_release_0_8_1_11_13_2010">release 0.8.1 (11/13/2010)</h2>
+<div class="sectionbody">
+<div class="ulist"><ul>
+<li>
+<p>
+adds fully tested support for SQL Server
+</p>
+</li>
+</ul></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_release_0_8_0_11_05_2010">release 0.8.0 (11/05/2010)</h2>
+<div class="sectionbody">
+<div class="ulist"><ul>
+<li>
+<p>
+adds fully tested support for MySQL
+</p>
+</li>
+</ul></div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_release_0_7_4_11_03_2010">release 0.7.4 (11/03/2010)</h2>
+<div class="sectionbody">
+<div class="tableblock">
+<table rules="all"
+width="100%"
+frame="border"
+cellspacing="0" cellpadding="4">
+<caption class="title">Table 1. Google Issue Tracker</caption>
+<col width="12%" />
+<col width="12%" />
+<col width="12%" />
+<col width="12%" />
+<col width="12%" />
+<col width="12%" />
+<col width="12%" />
+<col width="12%" />
+<thead>
+<tr>
+<th align="left" valign="top">ID</th>
+<th align="left" valign="top">Type</th>
+<th align="left" valign="top">Status</th>
+<th align="left" valign="top">Priority</th>
+<th align="left" valign="top">Milestone</th>
+<th align="left" valign="top">Owner</th>
+<th align="left" valign="top">Summary</th>
+<th align="left" valign="top">AllLabels</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left" valign="top"><p class="table">19</p></td>
+<td align="left" valign="top"><p class="table">Enhancement</p></td>
+<td align="left" valign="top"><p class="table">Fixed</p></td>
+<td align="left" valign="top"><p class="table">Medium</p></td>
+<td align="left" valign="top"><p class="table"></p></td>
+<td align="left" valign="top"><p class="table">trurl00</p></td>
+<td align="left" valign="top"><p class="table">MagicPlan should support dbTableName property</p></td>
+<td align="left" valign="top"><p class="table">Type-Enhancement, Priority-Medium, OpSys-All</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p class="table">20</p></td>
+<td align="left" valign="top"><p class="table">Enhancement</p></td>
+<td align="left" valign="top"><p class="table">Fixed</p></td>
+<td align="left" valign="top"><p class="table">Medium</p></td>
+<td align="left" valign="top"><p class="table"></p></td>
+<td align="left" valign="top"><p class="table">trurl00</p></td>
+<td align="left" valign="top"><p class="table">MagicPlan should support whereClause property</p></td>
+<td align="left" valign="top"><p class="table">Type-Enhancement, Priority-Medium, OpSys-All</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p class="table">26</p></td>
+<td align="left" valign="top"><p class="table">Defect</p></td>
+<td align="left" valign="top"><p class="table">Fixed</p></td>
+<td align="left" valign="top"><p class="table">Medium</p></td>
+<td align="left" valign="top"><p class="table"></p></td>
+<td align="left" valign="top"><p class="table">trurl00</p></td>
+<td align="left" valign="top"><p class="table">validate keyColumnNames in MagicPlan up front</p></td>
+<td align="left" valign="top"><p class="table">Type-Defect, Priority-Medium, OpSys-All</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p class="table">41</p></td>
+<td align="left" valign="top"><p class="table">Defect</p></td>
+<td align="left" valign="top"><p class="table">Fixed</p></td>
+<td align="left" valign="top"><p class="table">Medium</p></td>
+<td align="left" valign="top"><p class="table"></p></td>
+<td align="left" valign="top"><p class="table"></p></td>
+<td align="left" valign="top"><p class="table">Report Readability</p></td>
+<td align="left" valign="top"><p class="table">Type-Defect, Priority-Medium</p></td>
+</tr>
+<tr>
+<td align="left" valign="top"><p class="table">43</p></td>
+<td align="left" valign="top"><p class="table">Defect</p></td>
+<td align="left" valign="top"><p class="table">Fixed</p></td>
+<td align="left" valign="top"><p class="table">Medium</p></td>
+<td align="left" valign="top"><p class="table"></p></td>
+<td align="left" valign="top"><p class="table"></p></td>
+<td align="left" valign="top"><p class="table">Exception if last value in the row in csv file is null</p></td>
+<td align="left" valign="top"><p class="table">Type-Defect, Priority-Medium</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+<div id="footnotes"><hr /></div>
+<div id="footer">
+<div id="footer-text">
+Version 0.9.0<br />
+Last updated 2011-01-21 07:26:35 EST
+</div>
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

@@ -1,0 +1,256 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+    "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta name="generator" content="AsciiDoc 8.6.3" />
+<link rel="stylesheet" href="resources/diffkit.css" type="text/css" />
+<link rel="icon" href="resources/favicon.png" type="image/png"/>
+<script type="text/javascript">
+/*<![CDATA[*/
+window.onload = function(){asciidoc.footnotes();}
+/*]]>*/
+</script>
+<script type="text/javascript" src="resources/asciidoc-xhtml11.js"></script>
+<title>DiffKit Compatibility Matrix</title>
+
+<!-- Google analytics page tracker -->
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-19622725-3']);
+  _gaq.push(['_setDomainName', '.diffkit.org']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+
+<!-- Google analytics outbound tracker -->
+<script type="text/javascript">
+function recordOutboundLink(link, category, action) {
+  try {
+    var myTracker=_gat._getTrackerByName();
+    _gaq.push(['myTracker._trackEvent', ' + category + ', ' + action + ']);
+    setTimeout('document.location = "' + link.href + '"', 100)
+  }catch(err){}
+}
+</script>
+
+</head>
+<body class="web">
+<div id="layout-banner">
+        <table >
+                <tr valign="top">
+                        <td >
+                                <img src="img/logo.png" alt="logo.png" />
+                        </td>
+                        <td >
+                                <div id="layout-title">DiffKit</div>
+                                <div id="layout-description">Diff for tables</div>
+                        </td>
+                </tr>
+        </table>
+</div>
+<table id="layout-table" >
+<tr valign="top">
+<td id="layout-menu">
+  <div>&#187;<a href="index.html">Home</a></div>
+  <div>&#187;<a href="README.html">README</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/downloads/list">Download</a></div>
+  <div>&#187;<a href="quickstart.html">Quick Start</a></div>
+  <div>&#187;<a href="userguide.html">User Guide</a></div>
+  <div>&#187;<a href="faq.html">FAQ</a></div>
+  <div>&#187;<a href="compatibility.html">Compatibility</a></div>
+  <div>&#187;<a href="support.html">Support</a></div>
+  <div>&#187;<a href="http://blog.diffkit.org/">Blog</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/">Project</a></div>
+  <div>&#187;<a href="changelog.html">Changelog</a></div>
+</td>
+<td>
+<div id="layout-content">
+
+<div id="header">
+<h1>DiffKit Compatibility Matrix</h1>
+<span id="author">Joe Panico</span><br />
+<span id="revision">version 0.9.0,</span>
+01/21/2011 (SVN 365)
+</div>
+
+<div id="content">
+<div id="preamble">
+<div class="sectionbody">
+<div class="tableblock">
+<table rules="rows"
+width="100%"
+frame="border"
+cellspacing="0" cellpadding="4">
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<col width="14%" />
+<thead>
+<tr>
+<th align="center" valign="top">Source</th>
+<th align="center" valign="top">Sun JRE 1.5</th>
+<th align="center" valign="top">Sun JRE 1.6</th>
+<th align="center" valign="top">Java for Mac OS X 10.6</th>
+<th align="center" valign="top">Microsoft JVM</th>
+<th align="center" valign="top">Apache Harmony 5.0/6.0</th>
+<th align="center" valign="top">OpenJDK 6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="center" valign="top"><p class="table">Oracle 10g</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+</tr>
+<tr>
+<td align="center" valign="top"><p class="table">IBM DB2 9.5</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+</tr>
+<tr>
+<td align="center" valign="top"><p class="table">MySQL 5.1</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+</tr>
+<tr>
+<td align="center" valign="top"><p class="table">H2 1.2.135</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+</tr>
+<tr>
+<td align="center" valign="top"><p class="table">SQL Server 2008</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+</tr>
+<tr>
+<td align="center" valign="top"><p class="table">PostgreSQL 9.x</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+</tr>
+<tr>
+<td align="center" valign="top"><p class="table">HyperSQL 2.0</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+</tr>
+<tr>
+<td align="center" valign="top"><p class="table">MS Excel 97/2000/XP (.xls)</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+</tr>
+<tr>
+<td align="center" valign="top"><p class="table">MS Excel 2007 (.xlsx)</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+</tr>
+<tr>
+<td align="center" valign="top"><p class="table">HyperSQL 2.0</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">Y</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+<td align="center" valign="top"><p class="table">?</p></td>
+</tr>
+<tr>
+<td align="center" valign="top"><p class="table">Sybase ASE 15.X</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+</tr>
+<tr>
+<td align="center" valign="top"><p class="table">SQLite</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+</tr>
+<tr>
+<td align="center" valign="top"><p class="table">Apache Derby</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+</tr>
+<tr>
+<td align="center" valign="top"><p class="table">Open Document SS (.ods)</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+<td align="center" valign="top"><p class="table">X</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="paragraph"><p>Y=tested successfully; ?=should work, but not tested; X=not supported</p></div>
+</div>
+</div>
+</div>
+<div id="footnotes"><hr /></div>
+<div id="footer">
+<div id="footer-text">
+Version 0.9.0<br />
+Last updated 2011-01-21 07:26:34 EST
+</div>
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>
