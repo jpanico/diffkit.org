@@ -1,0 +1,77 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+    "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>DB2 -- more trouble — DiffKit blog</title>
+<link rel="stylesheet" href="../resources/diffkit.css" type="text/css" />
+<link rel="icon" href="../resources/favicon.png" type="image/png"/>
+</head>
+<body class="web">
+<div id="layout-banner">
+        <table >
+                <tr valign="top">
+                        <td >
+                                <img src="../img/logo.png" alt="logo.png" />
+                        </td>
+                        <td >
+                                <div id="layout-title">DiffKit</div>
+                                <div id="layout-description">Diff for tables</div>
+                        </td>
+                </tr>
+        </table>
+</div>
+<table id="layout-table" >
+<tr valign="top">
+<td id="layout-menu">
+  <div>&#187;<a href="../index.html">Home</a></div>
+  <div>&#187;<a href="../README.html">README</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/downloads/list">Download</a></div>
+  <div>&#187;<a href="../quickstart.html">Quick Start</a></div>
+  <div>&#187;<a href="../userguide.html">User Guide</a></div>
+  <div>&#187;<a href="../faq.html">FAQ</a></div>
+  <div>&#187;<a href="../compatibility.html">Compatibility</a></div>
+  <div>&#187;<a href="../support.html">Support</a></div>
+  <div>&#187;<a href="index.html">Blog</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/">Project</a></div>
+  <div>&#187;<a href="../changelog.html">Changelog</a></div>
+</td>
+<td>
+<div id="layout-content">
+<div id="header">
+<h1>DB2 -- more trouble</h1>
+<span id="author">Joe Panico</span><br />
+<span id="revdate">August 20, 2010</span>
+</div>
+<div id="content">
+Turns out that the version of the jdbc driver we are using has a different behavior than all other jdbc drivers. The javadoc indicates that you should be able to make repeated calls to ResultSet.next() and simply get a null when the end of the RS has been reached. But the db2 driver blows up after the first call to an exhausted (consumed) RS:<br />
+<br />
+<br />
+Caused by: com.ibm.db2.jcc.b.SqlException: [ibm][db2][jcc][10120][10898] Invalid<br />
+&nbsp;operation: result set is closed.<br />
+&nbsp;&nbsp; &nbsp; &nbsp; &nbsp;at com.ibm.db2.jcc.b.zf.lb(zf.java:3276) [diffkit-app.jar:na]<br />
+&nbsp;&nbsp; &nbsp; &nbsp; &nbsp;at com.ibm.db2.jcc.b.zf.c(zf.java:252) [diffkit-app.jar:na]<br />
+&nbsp;&nbsp; &nbsp; &nbsp; &nbsp;at com.ibm.db2.jcc.b.zf.next(zf.java:237) [diffkit-app.jar:na]<br />
+&nbsp;&nbsp; &nbsp; &nbsp; &nbsp;at org.diffkit.diff.sns.DKDBSource.getNextRow(DKDBSource.java:142) [diff<br />
+kit-app.jar:na]<br />
+&nbsp;&nbsp; &nbsp; <br />
+<br />
+According to this, there is a new db2 jdbc driver that cures this behavior, and as a bonus doesn't require a license file!<br />
+<br />
+<a href="http://publib.boulder.ibm.com/infocenter/db2luw/v9r5/index.jsp?topic=/com.ibm.db2.luw.wn.doc/doc/c0052011.html">db2 9.5</a><br />
+<br />
+This is part of the 9.5 release, so I'm not sure it will be compatible with lower versions, but seems worth a try.
+</div>
+<div id="footnotes"><hr /></div>
+<div id="footer">
+<div id="footer-text">
+&#171; <a href="diffkit-now-builds-and-executes-under.html">DiffKit now builds and executes under Java 1.5</a> &#183; <a href="index.html">All posts</a> &#183; <a href="062-released-diffkit-now-diffs-across.html">0.6.2 released-- DiffKit now diffs across different databases</a> &#187;<br />
+Originally published on the DiffKit blog, August 20, 2010.
+</div>
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

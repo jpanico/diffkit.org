@@ -1,0 +1,86 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+    "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Generating db patches with DiffKit — DiffKit blog</title>
+<link rel="stylesheet" href="../resources/diffkit.css" type="text/css" />
+<link rel="icon" href="../resources/favicon.png" type="image/png"/>
+</head>
+<body class="web">
+<div id="layout-banner">
+        <table >
+                <tr valign="top">
+                        <td >
+                                <img src="../img/logo.png" alt="logo.png" />
+                        </td>
+                        <td >
+                                <div id="layout-title">DiffKit</div>
+                                <div id="layout-description">Diff for tables</div>
+                        </td>
+                </tr>
+        </table>
+</div>
+<table id="layout-table" >
+<tr valign="top">
+<td id="layout-menu">
+  <div>&#187;<a href="../index.html">Home</a></div>
+  <div>&#187;<a href="../README.html">README</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/downloads/list">Download</a></div>
+  <div>&#187;<a href="../quickstart.html">Quick Start</a></div>
+  <div>&#187;<a href="../userguide.html">User Guide</a></div>
+  <div>&#187;<a href="../faq.html">FAQ</a></div>
+  <div>&#187;<a href="../compatibility.html">Compatibility</a></div>
+  <div>&#187;<a href="../support.html">Support</a></div>
+  <div>&#187;<a href="index.html">Blog</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/">Project</a></div>
+  <div>&#187;<a href="../changelog.html">Changelog</a></div>
+</td>
+<td>
+<div id="layout-content">
+<div id="header">
+<h1>Generating db patches with DiffKit</h1>
+<span id="author">Joe Panico</span><br />
+<span id="revdate">December 27, 2010</span>
+</div>
+<div id="content">
+<div class="paragraph">In the <a href="../">0.8.7 release</a>, DiffKit gained the ability to generate database "patches". These patches are analogous to the patch files produced by traditional *nix diff tools-- they can be read by a patching tool in order to edit the RHS so that it is identical to the LHS.</div><div class="tableblock"><table cellpadding="4" cellspacing="0" frame="border" rules="all"><caption class="title">Table 1. DiffKit versus Diffutils</caption> <colgroup><col width="25%"></col> <col width="25%"></col> <col width="25%"></col> <col width="25%"></col> </colgroup><thead>
+<tr> <th align="left" valign="top"></th> <th align="left" valign="top">diff tool    </th> <th align="left" valign="top">patch format </th> <th align="left" valign="top">patch tool</th> </tr>
+</thead> <tbody>
+<tr> <td align="left" valign="top"><div><strong>DiffKit</strong></div></td> <td align="left" valign="top"><div>diffkit-app</div></td> <td align="left" valign="top"><div>sql DML</div></td> <td align="left" valign="top"><div>any DML applicator</div></td> </tr>
+<tr> <td align="left" valign="top"><div><strong>Diffutils</strong></div></td> <td align="left" valign="top"><div>diff</div></td> <td align="left" valign="top"><div>unidiff</div></td> <td align="left" valign="top"><div>patch</div></td> </tr>
+</tbody> </table></div><div class="paragraph">The "patch" files produced by DiffKit contain only INSERT, DELETE, and UPDATE statements. After the user applies those DML statements to the RHS table, using whichever tools and techniques they prefer, the RHS table will have identical contents to the LHS table. The DiffKit application will never directly modify your tables-- DiffKit is strictly a read-only application from the perspective of your table data.</div><div class="paragraph">DB patches are created by using a new <em>Sink</em> implementation: the <em>SqlPatchSink</em>. test26.plan.xml, in the eg/ (examples) folder, dmonstrates this:</div><div class="listingblock"><div class="title">test26.plan.xml</div><div class="content"><pre><tt>   ...
+      &lt;property name="sqlPatchFilePath" value="./test26.sink.patch" /&gt;
+   ...</tt></pre></div></div><div class="paragraph">invoked this way:</div><div class="listingblock"><div class="content"><pre><tt>java -jar ../diffkit-app.jar -planfiles test26.plan.xml,dbConnectionInfo.xml</tt></pre></div></div><div class="paragraph">produces this output in the patch file:</div><div class="listingblock"><div class="title">test26.sink.patch</div><div class="content"><pre><tt>DELETE FROM PUBLIC.TEST26_RHS_TABLE
+WHERE (COLUMN1='1' );
+
+INSERT INTO PUBLIC.TEST26_RHS_TABLE (COLUMN1, COLUMN2, COLUMN3, COLUMN4)
+VALUES ('2', 'xxxx', 2, 'zz2zz');
+
+UPDATE PUBLIC.TEST26_RHS_TABLE
+SET COLUMN3=3
+WHERE (COLUMN1='3' );
+
+UPDATE PUBLIC.TEST26_RHS_TABLE
+SET COLUMN2='5555', COLUMN3=4, COLUMN4='zz4zz'
+WHERE (COLUMN1='4' );
+
+INSERT INTO PUBLIC.TEST26_RHS_TABLE (COLUMN1, COLUMN2, COLUMN3, COLUMN4)
+VALUES ('5', 'xxxx', 5, 'zz5zz');
+
+DELETE FROM PUBLIC.TEST26_RHS_TABLE
+WHERE (COLUMN1='6' );</tt></pre></div></div>
+</div>
+<div id="footnotes"><hr /></div>
+<div id="footer">
+<div id="footer-text">
+&#171; <a href="embedding-diffkit-framework-in-your.html">Embedding the DiffKit framework in your application</a> &#183; <a href="index.html">All posts</a> &#183; <a href="comparing-file-tables-with-diffkit.html">Comparing file tables with DiffKit</a> &#187;<br />
+Originally published on the DiffKit blog, December 27, 2010.
+</div>
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

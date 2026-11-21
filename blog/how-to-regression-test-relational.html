@@ -1,0 +1,70 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+    "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>How to Regression Test a Relational Database — DiffKit blog</title>
+<link rel="stylesheet" href="../resources/diffkit.css" type="text/css" />
+<link rel="icon" href="../resources/favicon.png" type="image/png"/>
+</head>
+<body class="web">
+<div id="layout-banner">
+        <table >
+                <tr valign="top">
+                        <td >
+                                <img src="../img/logo.png" alt="logo.png" />
+                        </td>
+                        <td >
+                                <div id="layout-title">DiffKit</div>
+                                <div id="layout-description">Diff for tables</div>
+                        </td>
+                </tr>
+        </table>
+</div>
+<table id="layout-table" >
+<tr valign="top">
+<td id="layout-menu">
+  <div>&#187;<a href="../index.html">Home</a></div>
+  <div>&#187;<a href="../README.html">README</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/downloads/list">Download</a></div>
+  <div>&#187;<a href="../quickstart.html">Quick Start</a></div>
+  <div>&#187;<a href="../userguide.html">User Guide</a></div>
+  <div>&#187;<a href="../faq.html">FAQ</a></div>
+  <div>&#187;<a href="../compatibility.html">Compatibility</a></div>
+  <div>&#187;<a href="../support.html">Support</a></div>
+  <div>&#187;<a href="index.html">Blog</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/">Project</a></div>
+  <div>&#187;<a href="../changelog.html">Changelog</a></div>
+</td>
+<td>
+<div id="layout-content">
+<div id="header">
+<h1>How to Regression Test a Relational Database</h1>
+<span id="author">Joe Panico</span><br />
+<span id="revdate">October 30, 2010</span>
+</div>
+<div id="content">
+Scott Ambler, of&nbsp;<a href="http://www.ambysoft.com/books/elementsJavaStyle.html">The Elements of Java Style</a>&nbsp;fame, has a nice article on database regression testing:&nbsp;<a href="http://www.agiledata.org/essays/databaseTesting.html">How to Regression Test a Relational Database</a>. Scott is a leading evangelist in the small, but growing, movement for regression testing databases.<br />
+<br />
+The emphasis of the article is on low-level, unit style, regression tests. The idea is that database developers, those developing within the database (e.g. stored procedures) as well as against the database (applications reading and persisting data), can identify narrowly focused functional "slices" to configure for automated regression testing. In most cases, this involves first installing data as part of the test setup, then triggering the functionality that is the subject of the test, and finally comparing the actual results against the expected results.<br />
+<br />
+<div>The article makes a number of important points that are particularly relevant to enterprise software development:</div><div><ul><li>There's a lot of specialization amongst the groups. Typically, one team is responsible for developing the software, while a totally different team is tasked with testing and Quality Assurance.</li>
+<li>Frequently, the QA specialists do not have the necessary knowledge or skills to sensibly test the application and its data. But it's their job, so they have the inclination to at least try.</li>
+<li>Frequently, the development team has the knowledge, but often not the skills, to test the application and the data. But it's not their job so they a lot of times they are not really inclined to think too hard about the problem, which is why they never developed the skills.</li>
+<li>Therefore, most enterprise shops do not really do database testing right now.</li>
+</ul><div>I think most software professionals who have been at it for a while would agree that unit testing, whether application code or database artifacts, is a very productive technique. The idea that it's much less expensive to find and fix flaws early in the SDLC, rather than in the final stages of full integrated or end-user testing, is a well established wisdom. However, it seems to me that Scott gave short shrift to high-level, fully-integrated, functional testing. In my experience, it's not possible to have a blanket of low-level Unit tests that supply perfect test coverage with respect to the final functionality. Even with the best possible Units, in a complex application there are so many high level interactions amongst all the discrete components or modules, many of those interactions with subtle and in some cases unintended couplings and side-effects, that high-level end-stage functional testing is also necessary. In other words, the best defense is a multi-layered&nbsp;<a href="http://en.wikipedia.org/wiki/Defence_in_depth">"defence in depth"</a>.</div></div><div><br />
+</div>
+</div>
+<div id="footnotes"><hr /></div>
+<div id="footer">
+<div id="footer-text">
+&#171; <a href="theres-now-proper-website.html">There&#x27;s now a proper website</a> &#183; <a href="index.html">All posts</a> &#183; <a href="what-is-enterprise_7969.html">What is enterprise?</a> &#187;<br />
+Originally published on the DiffKit blog, October 30, 2010.
+</div>
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

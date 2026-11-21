@@ -1,0 +1,88 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+    "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Activate tracing debugging in DiffKit — DiffKit blog</title>
+<link rel="stylesheet" href="../resources/diffkit.css" type="text/css" />
+<link rel="icon" href="../resources/favicon.png" type="image/png"/>
+</head>
+<body class="web">
+<div id="layout-banner">
+        <table >
+                <tr valign="top">
+                        <td >
+                                <img src="../img/logo.png" alt="logo.png" />
+                        </td>
+                        <td >
+                                <div id="layout-title">DiffKit</div>
+                                <div id="layout-description">Diff for tables</div>
+                        </td>
+                </tr>
+        </table>
+</div>
+<table id="layout-table" >
+<tr valign="top">
+<td id="layout-menu">
+  <div>&#187;<a href="../index.html">Home</a></div>
+  <div>&#187;<a href="../README.html">README</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/downloads/list">Download</a></div>
+  <div>&#187;<a href="../quickstart.html">Quick Start</a></div>
+  <div>&#187;<a href="../userguide.html">User Guide</a></div>
+  <div>&#187;<a href="../faq.html">FAQ</a></div>
+  <div>&#187;<a href="../compatibility.html">Compatibility</a></div>
+  <div>&#187;<a href="../support.html">Support</a></div>
+  <div>&#187;<a href="index.html">Blog</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/">Project</a></div>
+  <div>&#187;<a href="../changelog.html">Changelog</a></div>
+</td>
+<td>
+<div id="layout-content">
+<div id="header">
+<h1>Activate tracing debugging in DiffKit</h1>
+<span id="author">Joe Panico</span><br />
+<span id="revdate">December 1, 2010</span>
+</div>
+<div id="content">
+<div class="paragraph">By default DiffKit emits a small amount of helpful information on stdout. But DiffKit is capable of producing very fine-grained tracing and debugging information that cover all aspect of operation. You might find this helpful for diagnosing some type of problem with DiffKit. Or you might simply want a better understanding of how DiffKit works. If you are a Java programmer and interested in learning about the internals of DiffKit, reading the "logs", configured for the appropriate logging level, is a very productive technique. The DiffKit logs are designed to be highly readable and they try to tell a story.</div><div class="paragraph">DiffKit uses the Open Source Logback Java framework to configure and control all logging. Logback is the official successor project to the ubiquitous log4j. In DiffKit, logback is configured by editing a file named "logback.xml", which is found in the "conf/" directory under the DiffKit home (DiffKit home is usually the directory where you unzipped the distribution zip file; it usually contains the diffkit-app.jar executable).</div><div class="paragraph">logback.xml</div><div class="listingblock"><div class="content"><pre><tt>...
+   &lt;logger name="org.diffkit"&gt;
+      &lt;level value="warn" /&gt;
+   &lt;/logger&gt;
+
+   &lt;logger name="user" additivity="false"&gt;
+      &lt;level value="info" /&gt;
+      &lt;appender-ref ref="USER" /&gt;
+   &lt;/logger&gt;
+...</tt></pre></div></div><div class="paragraph">DiffKit uses two tiers of logging information: "user" and "system". "User" log messages are intended for regular DiffKit users and represent typical operational information that is presented on your console (standard out, or stdout). The standard output you see when you invoke DiffKit comes from the "user" tier. The "system" tier of messages is targeted at engineers who need to trace or debug DiffKit internals in order to better understand what is going on. Each of these tiers has it’s own "domain" (entry) in the configuration file. The "system" tier is represented by this entry:</div><div class="paragraph">logback.xml</div><div class="listingblock"><div class="content"><pre><tt>...
+   &lt;logger name="org.diffkit"&gt;
+      &lt;level value="warn" /&gt;
+   &lt;/logger&gt;
+...</tt></pre></div></div><div class="paragraph">DiffKit adheres to the standard logging "level" conventions used by logback and log4j:</div><div class="ulist"><ul><li> trace: a crazy level of detail, only suitable for the deepest debugging. </li>
+<li> debug: high level of detail, useful for debugging, not suitable for day-to-day operations. </li>
+<li> info: a normal, conversational, level of information. Includes routine operational messages that help orient and inform the user about normal operating parameters and outcomes. </li>
+<li> warn: something that needs to be looked into. Represents an abnormal operating condition, but not necessarily fatal. </li>
+<li> error: something is totally broken, and things are probably not working, but there is some slim chance the program can still stagger on. </li>
+<li> fatal: game over. </li>
+</ul></div><div class="paragraph">As you can see from the logback.xml configuration file, DiffKit normally logs info level messages in the "user" tier, but only warn (or worse) level messages in the system tier. If you want to see what’s going on at the system level, you can do this:</div><div class="paragraph">logback.xml</div><div class="listingblock"><div class="content"><pre><tt>...
+   &lt;logger name="org.diffkit"&gt;
+      &lt;level value="info" /&gt;
+   &lt;/logger&gt;
+...</tt></pre></div></div><div class="paragraph">If you want a lot more information, you can do this:</div><div class="paragraph">logback.xml</div><div class="listingblock"><div class="content"><pre><tt>...
+   &lt;logger name="org.diffkit"&gt;
+      &lt;level value="debug" /&gt;
+   &lt;/logger&gt;
+...</tt></pre></div></div>
+</div>
+<div id="footnotes"><hr /></div>
+<div id="footer">
+<div id="footer-text">
+&#171; <a href="diffkit-084-released-adds-support-for.html">DiffKit 0.8.4 released -- adds support for HyperSQL 2</a> &#183; <a href="index.html">All posts</a> &#183; <a href="diffkit-085-released-fixes-several.html">DiffKit 0.8.5 released -- fixes several minor bugs</a> &#187;<br />
+Originally published on the DiffKit blog, December 1, 2010.
+</div>
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

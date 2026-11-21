@@ -1,0 +1,61 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+    "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Comparing file tables with DiffKit — DiffKit blog</title>
+<link rel="stylesheet" href="../resources/diffkit.css" type="text/css" />
+<link rel="icon" href="../resources/favicon.png" type="image/png"/>
+</head>
+<body class="web">
+<div id="layout-banner">
+        <table >
+                <tr valign="top">
+                        <td >
+                                <img src="../img/logo.png" alt="logo.png" />
+                        </td>
+                        <td >
+                                <div id="layout-title">DiffKit</div>
+                                <div id="layout-description">Diff for tables</div>
+                        </td>
+                </tr>
+        </table>
+</div>
+<table id="layout-table" >
+<tr valign="top">
+<td id="layout-menu">
+  <div>&#187;<a href="../index.html">Home</a></div>
+  <div>&#187;<a href="../README.html">README</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/downloads/list">Download</a></div>
+  <div>&#187;<a href="../quickstart.html">Quick Start</a></div>
+  <div>&#187;<a href="../userguide.html">User Guide</a></div>
+  <div>&#187;<a href="../faq.html">FAQ</a></div>
+  <div>&#187;<a href="../compatibility.html">Compatibility</a></div>
+  <div>&#187;<a href="../support.html">Support</a></div>
+  <div>&#187;<a href="index.html">Blog</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/">Project</a></div>
+  <div>&#187;<a href="../changelog.html">Changelog</a></div>
+</td>
+<td>
+<div id="layout-content">
+<div id="header">
+<h1>Comparing file tables with DiffKit</h1>
+<span id="author">Joe Panico</span><br />
+<span id="revdate">January 15, 2011</span>
+</div>
+<div id="content">
+<div class="paragraph">In order for DiffKit to diff two Tables, a Table simply being a set of rows, it must know how to align the rows from the left side Table with those on the right. It does that using a key; one or more columns. Before the row sets can be diff’d, they must be sorted. If you are using a DB <strong>Source</strong>, DiffKit will sort the Tables for you and you don’t need to do anything. If you are using a File Source, DiffKit will not sort the files for you. In the future, I plan to modify DiffKit to do the sorting for you, but in the meantime you must sort the files yourself.</div><div class="paragraph">When you perform the sort, you need to ensure that you are sorting using the same comparison function that DiffKit will use internally to compare rows. That’s because comparing rows internally is how DiffKit figures out ROW_DIFFs.</div><div class="paragraph">If you are using a MagicPlan to diff File <strong>Sources</strong>, DiffKit has no data type information about the columns; MagicPlan doesn’t allow it. It’s just a text file, so DiffKit has to assume that all columns are data type String. In that case, DiffKit will use a <strong>lexical</strong> (String) sort internally to compare rows. And you must ensure that you have also used a lexical sort when you sort the file. I believe that the default comparison term for Unix sort is lexical.</div><div class="paragraph">If you are using a PassthroughPlan to diff File sources, you need to tell DiffKit what are the types of each column. If in the PassthroughPlan you have told DiffKit that the key column is type String, then DiffKit behaves exactly as in the case of the MagicPlan, and you must use a lexical sort on the file. However, if in the PassthroughPlan you tell DiffKit that the key has a numeric data type, then DiffKit will internally use a numeric comparison on the rows, and you must sort the file using a numeric comparison.</div><div class="paragraph">Bottom line:</div><div class="paragraph">DiffKit internal comparison  ==(must equal)== comparison used to sort File. DiffKit internal comparison is based on data type(s) of the key.</div><div class="paragraph">MagicPlan always results in String data type(s) for the key. PassthroughPlan results in whatever column data types you specify for the key.</div>
+</div>
+<div id="footnotes"><hr /></div>
+<div id="footer">
+<div id="footer-text">
+&#171; <a href="generating-db-patches-with-diffkit.html">Generating db patches with DiffKit</a> &#183; <a href="index.html">All posts</a> &#183; <a href="plugging-3rd-party-jars-into-diffkit.html">Plugging 3rd party jars into DiffKit</a> &#187;<br />
+Originally published on the DiffKit blog, January 15, 2011.
+</div>
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

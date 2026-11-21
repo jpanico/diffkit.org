@@ -1,0 +1,93 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+    "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>application now processes command line using Apache commons CLI — DiffKit blog</title>
+<link rel="stylesheet" href="../resources/diffkit.css" type="text/css" />
+<link rel="icon" href="../resources/favicon.png" type="image/png"/>
+</head>
+<body class="web">
+<div id="layout-banner">
+        <table >
+                <tr valign="top">
+                        <td >
+                                <img src="../img/logo.png" alt="logo.png" />
+                        </td>
+                        <td >
+                                <div id="layout-title">DiffKit</div>
+                                <div id="layout-description">Diff for tables</div>
+                        </td>
+                </tr>
+        </table>
+</div>
+<table id="layout-table" >
+<tr valign="top">
+<td id="layout-menu">
+  <div>&#187;<a href="../index.html">Home</a></div>
+  <div>&#187;<a href="../README.html">README</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/downloads/list">Download</a></div>
+  <div>&#187;<a href="../quickstart.html">Quick Start</a></div>
+  <div>&#187;<a href="../userguide.html">User Guide</a></div>
+  <div>&#187;<a href="../faq.html">FAQ</a></div>
+  <div>&#187;<a href="../compatibility.html">Compatibility</a></div>
+  <div>&#187;<a href="../support.html">Support</a></div>
+  <div>&#187;<a href="index.html">Blog</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/">Project</a></div>
+  <div>&#187;<a href="../changelog.html">Changelog</a></div>
+</td>
+<td>
+<div id="layout-content">
+<div id="header">
+<h1>application now processes command line using Apache commons CLI</h1>
+<span id="author">Joe Panico</span><br />
+<span id="revdate">August 11, 2010</span>
+</div>
+<div id="content">
+Entry point to application is now conf/DKApplication:<br />
+<br />
+<pre style="background: #f0f0f0; border: 1px dashed #CCCCCC; color: black; font-family: arial; font-size: 12px; height: auto; line-height: 20px; overflow: auto; padding: 0px; text-align: left; width: 99%;"><code style="color: black; word-wrap: normal;">   private static final String VERSION_OPTION_KEY = "version";  
+   private static final String HELP_OPTION_KEY = "help";  
+   private static final String TEST_OPTION_KEY = "test";  
+   private static final String PLAN_FILE_OPTION_KEY = "planfile";  
+   private static final Options OPTIONS = new Options();  
+   
+   
+   static {  
+    OPTIONS.addOption(new Option(VERSION_OPTION_KEY,  
+      "print the version information and exit"));  
+    OPTIONS.addOption(new Option(HELP_OPTION_KEY, "print this message"));  
+    OPTIONS.addOption(new Option(TEST_OPTION_KEY, "run embedded TestCase suite"));  
+   }  
+   
+   
+   public static void main(String[] args_) {  
+    LOG.debug("args_-&gt;{}", Arrays.toString(args_));  
+    try {  
+      CommandLineParser parser = new PosixParser();  
+      CommandLine line = parser.parse(OPTIONS, args_);  
+      if (line.hasOption(VERSION_OPTION_KEY))  
+       printVersion();  
+      else if (line.hasOption(HELP_OPTION_KEY))  
+       printHelp();  
+      else if (line.hasOption(TEST_OPTION_KEY))  
+       runTestCases();  
+      else  
+       printInvalidArguments(args_);  
+   
+</code></pre><br />
+commons CLI is very easy to use.
+</div>
+<div id="footnotes"><hr /></div>
+<div id="footer">
+<div id="footer-text">
+&#171; <a href="controlling-logback-configuration-in.html">controlling logback configuration in standalone app</a> &#183; <a href="index.html">All posts</a> &#183; <a href="jarclassloader-groovy-side-effects.html">JarClassLoader &amp; Groovy -- side effects</a> &#187;<br />
+Originally published on the DiffKit blog, August 11, 2010.
+</div>
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

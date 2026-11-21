@@ -1,0 +1,74 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+    "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Embedding the DiffKit framework in your application — DiffKit blog</title>
+<link rel="stylesheet" href="../resources/diffkit.css" type="text/css" />
+<link rel="icon" href="../resources/favicon.png" type="image/png"/>
+</head>
+<body class="web">
+<div id="layout-banner">
+        <table >
+                <tr valign="top">
+                        <td >
+                                <img src="../img/logo.png" alt="logo.png" />
+                        </td>
+                        <td >
+                                <div id="layout-title">DiffKit</div>
+                                <div id="layout-description">Diff for tables</div>
+                        </td>
+                </tr>
+        </table>
+</div>
+<table id="layout-table" >
+<tr valign="top">
+<td id="layout-menu">
+  <div>&#187;<a href="../index.html">Home</a></div>
+  <div>&#187;<a href="../README.html">README</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/downloads/list">Download</a></div>
+  <div>&#187;<a href="../quickstart.html">Quick Start</a></div>
+  <div>&#187;<a href="../userguide.html">User Guide</a></div>
+  <div>&#187;<a href="../faq.html">FAQ</a></div>
+  <div>&#187;<a href="../compatibility.html">Compatibility</a></div>
+  <div>&#187;<a href="../support.html">Support</a></div>
+  <div>&#187;<a href="index.html">Blog</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/">Project</a></div>
+  <div>&#187;<a href="../changelog.html">Changelog</a></div>
+</td>
+<td>
+<div id="layout-content">
+<div id="header">
+<h1>Embedding the DiffKit framework in your application</h1>
+<span id="author">Joe Panico</span><br />
+<span id="revdate">December 15, 2010</span>
+</div>
+<div id="content">
+<div class="paragraph">Here is some helpful information for using the DiffKit framework within your Java application.</div><div class="ulist"><ul><li> everything you need is inside the binary distribution: diffkit-&lt;release&gt;.zip. In fact, everything you need is within the standalone application: diffkit-app.jar. You do not need the source distribution. </li>
+<li> unjar diffkit-app.jar. All of the DiffKit api is then in the diffkit- &lt;release&gt;.jar file.  That file is (as of this writing) 315KB and you can embed it in your Java application in the same way that you would embed any other jar. </li>
+<li> all of the diffkit-&lt;release&gt;.jar dependencies are in the lib/ directory that resulted from unjarring diffkit-app.jar. Not all of those jars are <strong>hard</strong> dependencies-- many of them will only be loaded if you are touching certain functionality. In particular, if you are embedding DiffKit in your application and only programming against the core apis, you do not need to include these jars in your application: <div class="ulist"><ul><li> groovy-all-&lt;release&gt;.jar — only needed to run the embedded  TestCaseRunner. </li>
+<li> h2-&lt;release&gt;.jar — only needed if you want to use a DKDBSource or  DKDBSink that  is configured for the H2 database. </li>
+<li> db2jcc.jar,db2jcc_license_cu.jar — only needed if you want to use a DKDBSource or DKDBSink that is configured for the IBM DB2 database. </li>
+<li> ojdbc14.jar — only needed if you want to use a  DKDBSource or  DKDBSink that is configured for the Oracle database. </li>
+<li> mysql-connector-java-5.1.13-bin.jar — only needed if you want to use a DKDBSource or DKDBSink that is configured for the MySQL database. </li>
+<li> jtds-1.2.5.jar — only needed if you want to use a DKDBSource or DKDBSink that is configured for the SQL Server database. </li>
+<li> postgresql-9.0-801.jdbc4.jar — only needed if you want to use a DKDBSource or DKDBSink that is configured for the PostgreSQL database. </li>
+<li> hsqldb.jar — only needed if you want to use a DKDBSource or DKDBSink that is configured for the HyperSQL database. </li>
+<li> org.springframework.*.jar — only needed if you want to configure your use of DiffKit via the Spring framework. If all of your DiffKit configuration is programmatic, then you don’t need the Spring jars. </li>
+</ul></div></li>
+<li> The combination of diffkit-&lt;release&gt;.jar + it’s core dependencies (excludes Groovy, Spring and all of the JDBC drivers) is 2.6MB. </li>
+</ul></div>
+</div>
+<div id="footnotes"><hr /></div>
+<div id="footer">
+<div id="footer-text">
+&#171; <a href="diffkit-085-released-fixes-several.html">DiffKit 0.8.5 released -- fixes several minor bugs</a> &#183; <a href="index.html">All posts</a> &#183; <a href="generating-db-patches-with-diffkit.html">Generating db patches with DiffKit</a> &#187;<br />
+Originally published on the DiffKit blog, December 15, 2010.
+</div>
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

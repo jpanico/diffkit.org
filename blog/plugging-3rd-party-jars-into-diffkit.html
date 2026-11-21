@@ -1,0 +1,72 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+    "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>Plugging 3rd party jars into DiffKit — DiffKit blog</title>
+<link rel="stylesheet" href="../resources/diffkit.css" type="text/css" />
+<link rel="icon" href="../resources/favicon.png" type="image/png"/>
+</head>
+<body class="web">
+<div id="layout-banner">
+        <table >
+                <tr valign="top">
+                        <td >
+                                <img src="../img/logo.png" alt="logo.png" />
+                        </td>
+                        <td >
+                                <div id="layout-title">DiffKit</div>
+                                <div id="layout-description">Diff for tables</div>
+                        </td>
+                </tr>
+        </table>
+</div>
+<table id="layout-table" >
+<tr valign="top">
+<td id="layout-menu">
+  <div>&#187;<a href="../index.html">Home</a></div>
+  <div>&#187;<a href="../README.html">README</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/downloads/list">Download</a></div>
+  <div>&#187;<a href="../quickstart.html">Quick Start</a></div>
+  <div>&#187;<a href="../userguide.html">User Guide</a></div>
+  <div>&#187;<a href="../faq.html">FAQ</a></div>
+  <div>&#187;<a href="../compatibility.html">Compatibility</a></div>
+  <div>&#187;<a href="../support.html">Support</a></div>
+  <div>&#187;<a href="index.html">Blog</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/">Project</a></div>
+  <div>&#187;<a href="../changelog.html">Changelog</a></div>
+</td>
+<td>
+<div id="layout-content">
+<div id="header">
+<h1>Plugging 3rd party jars into DiffKit</h1>
+<span id="author">Joe Panico</span><br />
+<span id="revdate">January 16, 2011</span>
+</div>
+<div id="content">
+<div class="paragraph">With the 0.8.10 release, you can add third-party jars to DiffKit. DiffKit will recognize JDBC drivers found in those jars, as well as custom <strong><a href="../userguide.html#Source">Sources</a></strong>, <strong><a href="../userguide.html#Sink">Sinks</a></strong>, and <strong><a href="../userguide.html#_plan">Diffors</a></strong>.</div><div class="paragraph">The DiffKit distribution includes a directory "dropin". It’s directly under the DIFFKIT_HOME directory, which is normally the same directory that the diffkit-app.jar is in after you have unzipped the binary download. The directory in the distribution is empty. Any extra jars that you want DiffKit to recognized you can simply copy into the dropin directory. DiffKit will automatically load all jars within dropin each time it runs. Note well that the only archive type that DiffKit recognizes is jar-- it does not recognize zip, war, ear, etc.</div><div class="paragraph">All jars within dropin are loaded before any of the third-party jars that are embedded within DiffKit. That means you can <strong>override</strong> JDBC drivers that are part of the DiffKit binary distribution. You might need to do this in the case of HyperSQL DB, where the version of the JDBC driver must match the version of the DB server. You might also want to add a new JDBC driver in the case where the vendor supplies a newer version of the driver than the one that DiffKit embeds, and that newer version is higher performance.</div><div class="paragraph">The principal use for dropins is to allow the user to write custom Source/Sink/Diffor java classes, and then plug those custom implementations into DiffKit. Source/Sink/Diff are documented in the <a href="../userguide.html#Source">User Guide</a>. Those three key abstractions are represented as Java Interfaces within DiffKit. You can write your own Java classes that implement those Interfaces. You will need to use a PassthroughPlan to reference the custom classes, because MagicPlan does not recognize them. Custom classes are referenced within the Passthrough plan in exactly the same way that DiffKit native classes are.</div><div class="paragraph">As a trivial example of a custom <strong>Sink</strong>, the DiffKit <strong>source</strong> distribution includes class org.diffkit.contrib.DKSimpleCustomSink. org.diffkit.contrib is a package that is <strong>not</strong> included in the binary distribution. You can plug that custom Sink into your plan with, for instance, this specification:</div><div class="listingblock"><div class="content"><pre><tt>...
+&lt;bean id="plan" class="org.diffkit.diff.conf.DKPassthroughPlan"&gt;
+   &lt;property name="lhsSource" ref="lhs.source" /&gt;
+   &lt;property name="rhsSource" ref="rhs.source" /&gt;
+   &lt;property name="sink" ref="customSink" /&gt;
+   &lt;property name="tableComparison" ref="table.comparison" /&gt;
+&lt;/bean&gt;
+...
+&lt;bean id="customSink" class="org.diffkit.contrib.DKSimpleCustomSink"&gt;
+   &lt;constructor-arg index="0" value="./custom_report.diff" /&gt;
+&lt;/bean&gt;
+...</tt></pre></div></div><div class="paragraph">Having DiffKit recognize your custom Sink is simply a matter of compiling and archiving the org.diffkit.contrib.DKSimpleCustomSink into a jar file, and the dropping that jar file into the dropin directory.</div>
+</div>
+<div id="footnotes"><hr /></div>
+<div id="footer">
+<div id="footer-text">
+&#171; <a href="comparing-file-tables-with-diffkit.html">Comparing file tables with DiffKit</a> &#183; <a href="index.html">All posts</a><br />
+Originally published on the DiffKit blog, January 16, 2011.
+</div>
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>

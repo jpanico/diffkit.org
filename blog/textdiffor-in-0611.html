@@ -1,0 +1,92 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.1//EN"
+    "http://www.w3.org/TR/xhtml11/DTD/xhtml11.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<title>TextDiffor in 0.6.11 — DiffKit blog</title>
+<link rel="stylesheet" href="../resources/diffkit.css" type="text/css" />
+<link rel="icon" href="../resources/favicon.png" type="image/png"/>
+</head>
+<body class="web">
+<div id="layout-banner">
+        <table >
+                <tr valign="top">
+                        <td >
+                                <img src="../img/logo.png" alt="logo.png" />
+                        </td>
+                        <td >
+                                <div id="layout-title">DiffKit</div>
+                                <div id="layout-description">Diff for tables</div>
+                        </td>
+                </tr>
+        </table>
+</div>
+<table id="layout-table" >
+<tr valign="top">
+<td id="layout-menu">
+  <div>&#187;<a href="../index.html">Home</a></div>
+  <div>&#187;<a href="../README.html">README</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/downloads/list">Download</a></div>
+  <div>&#187;<a href="../quickstart.html">Quick Start</a></div>
+  <div>&#187;<a href="../userguide.html">User Guide</a></div>
+  <div>&#187;<a href="../faq.html">FAQ</a></div>
+  <div>&#187;<a href="../compatibility.html">Compatibility</a></div>
+  <div>&#187;<a href="../support.html">Support</a></div>
+  <div>&#187;<a href="index.html">Blog</a></div>
+  <div>&#187;<a href="http://code.google.com/p/diffkit/">Project</a></div>
+  <div>&#187;<a href="../changelog.html">Changelog</a></div>
+</td>
+<td>
+<div id="layout-content">
+<div id="header">
+<h1>TextDiffor in 0.6.11</h1>
+<span id="author">Joe Panico</span><br />
+<span id="revdate">September 16, 2010</span>
+</div>
+<div id="content">
+0.6.11 introduces the TextDiffor, which is useful for diff'ng chunks of text that might have small formatting differences that you would like to ignore. A good example of this is programming language code. For instance, I was recently trying to diff SQL schemas (DDL) using meta data tables. A troublesome schema object to diff was the TEXT definition of stored procedures. One side looked like this:<br />
+<br />
+<pre  style="font-family:arial;font-size:12px;border:1px dashed #CCCCCC;width:99%;height:auto;overflow:auto;background:#f0f0f0;padding:0px;color:#000000;text-align:left;line-height:20px;"><code style="color:#000000;word-wrap:normal;"> DECLARE  
+  number1 NUMBER(2);  
+  number2 NUMBER(2)  := 17;       -- value default   
+  text1  VARCHAR2(12) := 'Hello world';  
+  text2  DATE     := SYSDATE;    -- current date and time  
+ BEGIN  
+  SELECT street_number  
+   INTO number1  
+   FROM address  
+   WHERE name = 'INU';  
+ END;  
+</code></pre><br />
+while the other side looked like this:<br />
+<br />
+<pre  style="font-family:arial;font-size:12px;border:1px dashed #CCCCCC;width:99%;height:auto;overflow:auto;background:#f0f0f0;padding:0px;color:#000000;text-align:left;line-height:20px;"><code style="color:#000000;word-wrap:normal;"> DECLARE  
+  number1  NUMBER(2);  
+  number2  NUMBER(2)  := 17;       -- value default   
+  text1    VARCHAR2(12) := 'Hello world';  
+  text2    DATE     := SYSDATE;    -- current date and time  
+ BEGIN  
+  SELECT street_number  INTO number1 FROM address WHERE name = 'INU';  
+ END;  
+</code></pre><br />
+Note that the lines of the text1 and text2 variable declarations have small alignment differences between the two sides, and that the SQL SELECT statement is multiline in the first case, but only 1 line in the second case. These two snippets are identical PL SQL programmings (produce the same AST), but are different textually.<br />
+<br />
+The TextDiffor will, by default, see these two snippets as identical. It uses a very simple text normalization before performing the String comparison.<br />
+<br />
+1) replace all tabs and newlines ([\t\r\n]) with a single space character<br />
+2) compress all multi-character whitespace runs to a single space character<br />
+3) trim all whitespace from both ends
+</div>
+<div id="footnotes"><hr /></div>
+<div id="footer">
+<div id="footer-text">
+&#171; <a href="results-summarization-from-filesink.html">Results summarization from MagicPlan</a> &#183; <a href="index.html">All posts</a> &#183; <a href="0612-adds-some-documentation-fixes.html">0.6.12 adds some documentation, fixes minor issues</a> &#187;<br />
+Originally published on the DiffKit blog, September 16, 2010.
+</div>
+</div>
+</div>
+</td>
+</tr>
+</table>
+</body>
+</html>
